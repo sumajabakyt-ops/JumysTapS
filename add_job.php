@@ -27,18 +27,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         try {
             $sql = "INSERT INTO jobs
-                    (title, company, location, salary, description)
-                    VALUES (?, ?, ?, ?, ?)";
+        (title, company, location, salary, description, user_id)
+        VALUES (?, ?, ?, ?, ?, ?)";
 
             $stmt = $pdo->prepare($sql);
 
             $stmt->execute([
-                $title,
-                $company,
-                $location,
-                $salary,
-                $description
-            ]);
+    $title,
+    $company,
+    $location,
+    $salary,
+    $description,
+    $_SESSION['user_id']
+]);
 
             header('Location: index.php');
             exit;
