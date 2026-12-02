@@ -45,3 +45,5 @@ if (session_status() === PHP_SESSION_NONE) {
 
     </div>
 </header>
+
+<link rel="stylesheet" href="style.css">
